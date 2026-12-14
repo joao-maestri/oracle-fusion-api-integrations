@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+java/target/
+*.class
+.idea/
+.vscode/
+*.zip
+*.csv
+!python/exemplos/dados_exemplo/*.csv
