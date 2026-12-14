@@ -31,14 +31,22 @@ Para ser justo: se o time não tem quem programe, ou se a empresa já paga o OIC
 
 ## O que tem aqui
 
-| Caso | Python | Java |
-|---|---|---|
-| Cliente REST (Basic ou OAuth, paginação, retry) | `python/fusion_client/client.py` | `FusionClient.java` |
-| Listar fornecedores (`/suppliers`) | `exemplos/01_listar_fornecedores.py` | `exemplos/ListarFornecedores.java` |
-| Criar fatura AP (`/invoices`) | `exemplos/02_criar_fatura_ap.py` | `exemplos/CriarFaturaAp.java` |
-| Carga em massa FBDI (`erpintegrations` / `importBulkData`) | `exemplos/03_fbdi_importar_faturas.py` | `exemplos/ImportarFaturasFbdi.java` |
-| Extração por BI Publisher (`runReport`) | `exemplos/04_extrair_bi_publisher.py` | `exemplos/ExtrairBiPublisher.java` |
-| **API própria na frente do Fusion** | `exemplos/05_api_propria_fastapi.py` (FastAPI) | `exemplos/ApiPropriaServer.java` (só JDK) |
+Duas pastas, uma por linguagem. Cada uma tem cinco exemplos, cada exemplo na sua pasta, e cada pasta roda sozinha (tem o próprio cliente, dependências e testes).
+
+```
+java/
+  01-listar-fornecedores/      GET  /suppliers com paginação e retry
+  02-criar-fatura-ap/          POST /invoices
+  03-fbdi-importar-faturas/    carga em massa FBDI (erpintegrations / importBulkData)
+  04-extrair-bi-publisher/     extração por relatório BI Publisher (runReport)
+  05-api-propria/              sua API na frente do Fusion (só JDK)
+python/
+  01-listar-fornecedores/
+  02-criar-fatura-ap/
+  03-fbdi-importar-faturas/
+  04-extrair-bi-publisher/
+  05-api-propria/              sua API na frente do Fusion (FastAPI)
+```
 
 O exemplo 5 é o centro da ideia: os seus sistemas chamam a **sua** API, com um contrato simples e estável, e ela conversa com o Fusion. Validação, regra de negócio, cache, fila e log ficam no seu código.
 
@@ -73,28 +81,21 @@ Credenciais só por variável de ambiente. Veja `.env.example`.
 
 ## Como rodar
 
-### Python (3.10+)
-```bash
-cd python
-pip install -e .            # ou: pip install -r requirements.txt
-pip install -r requirements-api.txt   # só para o exemplo 5
+Entre na pasta do exemplo e siga o README dela. Em resumo:
 
+```bash
 export FUSION_BASE_URL=https://sua-instancia.fa.ocs.oraclecloud.com
 export FUSION_USERNAME=usuario.integracao
 export FUSION_PASSWORD=********
 
-python exemplos/01_listar_fornecedores.py
-python exemplos/05_api_propria_fastapi.py   # abra http://localhost:8000/docs
+# Python (3.10+)
+cd python/01-listar-fornecedores
+pip install -r requirements.txt
+python listar_fornecedores.py
 
-python -m unittest discover -s tests -v     # testes
-```
-
-### Java (17+, Maven)
-```bash
-cd java
-mvn test
-mvn -q compile exec:java -Dexec.mainClass=io.github.joaomaestri.fusion.exemplos.ListarFornecedores
-mvn -q compile exec:java -Dexec.mainClass=io.github.joaomaestri.fusion.exemplos.ApiPropriaServer
+# Java (17+, Maven)
+cd java/01-listar-fornecedores
+mvn -q compile exec:java
 ```
 
 ---
@@ -102,7 +103,7 @@ mvn -q compile exec:java -Dexec.mainClass=io.github.joaomaestri.fusion.exemplos.
 ## Status e testes
 
 - O código segue a documentação pública das APIs REST e SOAP do Oracle Fusion Cloud ERP.
-- Compila e passa nos testes automatizados (Python e Java), que rodam contra um **servidor falso local** que imita as respostas do Fusion (paginação, erro 400, retry em 503, FBDI, BI Publisher e a API própria).
+- Compila e passa nos testes automatizados de cada pasta (Python e Java), que rodam contra um **servidor falso local** que imita as respostas do Fusion (paginação, erro 400, retry em 503, FBDI, BI Publisher e a API própria).
 - **Ainda não foi executado contra uma instância real do Fusion.** Antes de usar em produção, valide na sua instância: nomes de Business Unit, fornecedor, site, combinação contábil, ordem do `ParameterList` do job de importação e caminho do relatório BIP.
 
 Contribuições e sugestões são bem-vindas.

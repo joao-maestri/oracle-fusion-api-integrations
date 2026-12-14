@@ -3,10 +3,10 @@ __pycache__/
 *.pyc
 *.egg-info/
 .venv/
-java/target/
+target/
 *.class
 .idea/
 .vscode/
 *.zip
 *.csv
-!python/exemplos/dados_exemplo/*.csv
+!python/03-fbdi-importar-faturas/dados_exemplo/*.csv
